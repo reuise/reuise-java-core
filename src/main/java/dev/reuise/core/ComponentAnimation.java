@@ -13,8 +13,8 @@ import java.util.Objects;
  * manual trigger and {@code cancelAnimation()} to stop it. A null animation
  * removes the configuration.
  *
- * <p>Server rendering leaves content visible and emits no animation state.
- * Supply the configuration again during hydration. Animations are progressive
+ * <p>Server rendering leaves content visible and transfers configured animations
+ * to the corresponding client hydration boundary. Animations are progressive
  * enhancement, so content also stays visible before viewport entry and when
  * reduced motion is requested or browser APIs are unavailable. Automatic
  * triggers run once on Reuise attachment, or when configured on an already

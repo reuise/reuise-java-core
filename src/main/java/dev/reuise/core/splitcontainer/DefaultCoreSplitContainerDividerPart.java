@@ -1220,6 +1220,7 @@ public abstract class DefaultCoreSplitContainerDividerPart<S extends DefaultCore
 
     @Override
     public S setThickness(Integer thickness, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("thickness", state, thickness);
         this.thickness.put(state, thickness);
         return self();
     }

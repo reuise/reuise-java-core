@@ -1391,6 +1391,7 @@ public abstract class DefaultCoreSplitContainerPart<S extends DefaultCoreSplitCo
 
     @Override
     public S setDirection(SplitDirection direction, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("direction", state, direction);
         this.direction.put(state, direction);
         return self();
     }
@@ -1420,6 +1421,7 @@ public abstract class DefaultCoreSplitContainerPart<S extends DefaultCoreSplitCo
 
     @Override
     public S setReverseDirection(Boolean reverseDirection, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("reverseDirection", state, reverseDirection);
         this.reverseDirection.put(state, reverseDirection);
         return self();
     }
@@ -1460,6 +1462,7 @@ public abstract class DefaultCoreSplitContainerPart<S extends DefaultCoreSplitCo
 
     @Override
     public S setSplitPosition(Object splitPosition, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("splitPosition", state, splitPosition);
         this.splitPosition.put(state, splitPosition);
         return self();
     }
@@ -1489,6 +1492,7 @@ public abstract class DefaultCoreSplitContainerPart<S extends DefaultCoreSplitCo
 
     @Override
     public S setMinSplitPosition(Object minSplitPosition, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("minSplitPosition", state, minSplitPosition);
         this.minSplitPosition.put(state, minSplitPosition);
         return self();
     }
@@ -1518,6 +1522,7 @@ public abstract class DefaultCoreSplitContainerPart<S extends DefaultCoreSplitCo
 
     @Override
     public S setMaxSplitPosition(Object maxSplitPosition, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("maxSplitPosition", state, maxSplitPosition);
         this.maxSplitPosition.put(state, maxSplitPosition);
         return self();
     }

@@ -1242,6 +1242,7 @@ public abstract class DefaultCoreSplitContainerPanelPart<S extends DefaultCoreSp
 
     @Override
     public S setSize(Object size, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("size", state, size);
         this.size.put(state, size);
         return self();
     }
@@ -1271,6 +1272,7 @@ public abstract class DefaultCoreSplitContainerPanelPart<S extends DefaultCoreSp
 
     @Override
     public S setMinSize(Object minSize, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("minSize", state, minSize);
         this.minSize.put(state, minSize);
         return self();
     }
@@ -1300,6 +1302,7 @@ public abstract class DefaultCoreSplitContainerPanelPart<S extends DefaultCoreSp
 
     @Override
     public S setMaxSize(Object maxSize, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("maxSize", state, maxSize);
         this.maxSize.put(state, maxSize);
         return self();
     }
@@ -1329,6 +1332,7 @@ public abstract class DefaultCoreSplitContainerPanelPart<S extends DefaultCoreSp
 
     @Override
     public S setDirection(SplitDirection direction, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("direction", state, direction);
         this.direction.put(state, direction);
         return self();
     }

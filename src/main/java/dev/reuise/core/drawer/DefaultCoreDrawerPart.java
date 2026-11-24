@@ -1271,6 +1271,7 @@ public abstract class DefaultCoreDrawerPart<S extends DefaultCoreDrawerPart<S, O
 
     @Override
     public S setMinSize(Object minSize, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("minSize", state, minSize);
         this.minSize.put(state, minSize);
         return self();
     }
@@ -1300,6 +1301,7 @@ public abstract class DefaultCoreDrawerPart<S extends DefaultCoreDrawerPart<S, O
 
     @Override
     public S setMaxSize(Object maxSize, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("maxSize", state, maxSize);
         this.maxSize.put(state, maxSize);
         return self();
     }
@@ -1329,6 +1331,7 @@ public abstract class DefaultCoreDrawerPart<S extends DefaultCoreDrawerPart<S, O
 
     @Override
     public S setDrawerPosition(DrawerPosition drawerPosition, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("drawerPosition", state, drawerPosition);
         this.drawerPosition.put(state, drawerPosition);
         return self();
     }

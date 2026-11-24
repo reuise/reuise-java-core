@@ -11,15 +11,19 @@ import dev.reuise.core.ScreenSize;
 import dev.reuise.core.ScreenSizeValues;
 import dev.reuise.core.State;
 import dev.reuise.core.option.OptionApplicator;
+import dev.reuise.core.option.OptionStateTracker;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.theme.Theme;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
-public abstract class DefaultCoreBaseComponentPart<S extends DefaultCoreBaseComponentPart<S, O>, O extends CoreBaseComponentPartOptions> implements ComponentPart , LinkUrlResolverState , CoreBaseComponent {
+public abstract class DefaultCoreBaseComponentPart<S extends DefaultCoreBaseComponentPart<S, O>, O extends CoreBaseComponentPartOptions> implements ComponentPart , LinkUrlResolverState , CoreBaseComponent , OptionStateTracker {
     String ORIGINAL_HREF = "data-reuise-original-href";
 
     private boolean mounted = false;
@@ -41,6 +45,40 @@ public abstract class DefaultCoreBaseComponentPart<S extends DefaultCoreBaseComp
     private final List<Runnable> linkUrlResolverListeners = new ArrayList<>();
 
     private final Runnable inheritedLinkUrlResolverListener = this::notifyLinkUrlResolverListeners;
+
+    private Map<String, Map<State, Object>> recordedOptionStates;
+
+    @Override
+    public void recordOptionState(String option, State state, Object value) {
+        if (state == null)
+            return;
+
+        if (recordedOptionStates == null)
+            recordedOptionStates = new HashMap<>();
+
+        recordedOptionStates.computeIfAbsent(option, key -> new LinkedHashMap<>()).put(state, value instanceof Boolean ? value : null);
+    }
+
+    @Override
+    public boolean hasRecordedOptionState(String option, State state) {
+        return ((recordedOptionStates != null) && recordedOptionStates.containsKey(option)) && recordedOptionStates.get(option).containsKey(state);
+    }
+
+    @Override
+    public Object getRecordedOptionStateValue(String option, State state) {
+        return hasRecordedOptionState(option, state) ? recordedOptionStates.get(option).get(state) : null;
+    }
+
+    @Override
+    public Set<State> getRecordedOptionStates() {
+        Set<State> states = new LinkedHashSet<>();
+        if (recordedOptionStates != null)
+            for (Map<State, Object> values : recordedOptionStates.values())
+                states.addAll(values.keySet());
+
+
+        return states;
+    }
 
     public LocaleContext getLocaleContext() {
         if (localLocaleContext != null)
@@ -105,7 +143,14 @@ public abstract class DefaultCoreBaseComponentPart<S extends DefaultCoreBaseComp
 
     private void bindLinkUrlResolverParent() {
         CoreComponent parent = getParent();
-        LinkUrlResolverState next = ((linkUrlResolverListeners.isEmpty() || (parent == null)) || (parent == component)) ? null : LinkUrlResolverState.of(parent);
+        if ((parent == null) || (parent == component)) {
+            RootComponent root = getRootComponent();
+            if ((root == null) && (getComponentFactory() != null))
+                root = getComponentFactory().getRootComponent();
+
+            parent = ((root instanceof CoreComponent) && (root != component)) ? ((CoreComponent) (root)) : null;
+        }
+        LinkUrlResolverState next = (linkUrlResolverListeners.isEmpty() || (parent == null)) ? null : LinkUrlResolverState.of(parent);
         if (next == this)
             next = null;
 
@@ -121,7 +166,7 @@ public abstract class DefaultCoreBaseComponentPart<S extends DefaultCoreBaseComp
 
     }
 
-    private void notifyLinkUrlResolverListeners() {
+    protected void notifyLinkUrlResolverListeners() {
         for (Runnable listener : new ArrayList<>(linkUrlResolverListeners))
             listener.run();
 

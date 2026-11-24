@@ -1360,6 +1360,7 @@ public abstract class DefaultCoreCardGridPart<S extends DefaultCoreCardGridPart<
 
     @Override
     public S setColumnGap(Integer columnGap, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("columnGap", state, columnGap);
         this.columnGap.put(state, columnGap);
         return self();
     }
@@ -1389,6 +1390,7 @@ public abstract class DefaultCoreCardGridPart<S extends DefaultCoreCardGridPart<
 
     @Override
     public S setRowGap(Integer rowGap, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("rowGap", state, rowGap);
         this.rowGap.put(state, rowGap);
         return self();
     }
@@ -1425,6 +1427,7 @@ public abstract class DefaultCoreCardGridPart<S extends DefaultCoreCardGridPart<
 
     @Override
     public S setCardWidth(Integer cardWidth, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("cardWidth", state, cardWidth);
         this.cardWidth.put(state, cardWidth);
         return self();
     }
@@ -1454,6 +1457,7 @@ public abstract class DefaultCoreCardGridPart<S extends DefaultCoreCardGridPart<
 
     @Override
     public S setCardHeight(Integer cardHeight, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("cardHeight", state, cardHeight);
         this.cardHeight.put(state, cardHeight);
         return self();
     }

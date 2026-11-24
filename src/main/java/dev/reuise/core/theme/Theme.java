@@ -2,17 +2,17 @@ package dev.reuise.core.theme;
 public class Theme {
     protected ComponentTheme globalTheme;
 
+    protected ComponentTheme tabTheme;
+
     protected ComponentTheme buttonTheme;
+
+    protected ComponentTheme textFieldTheme;
 
     protected ComponentTheme dialogTheme;
 
     protected ComponentTheme surfaceTheme;
 
-    protected ComponentTheme tabTheme;
-
     protected ComponentTheme headingTheme;
-
-    protected ComponentTheme textFieldTheme;
 
     public Theme() {
     }
@@ -26,12 +26,30 @@ public class Theme {
         return this;
     }
 
+    public ComponentTheme getTabTheme() {
+        return tabTheme;
+    }
+
+    public Theme setTabTheme(ComponentTheme tabTheme) {
+        this.tabTheme = tabTheme;
+        return this;
+    }
+
     public ComponentTheme getButtonTheme() {
         return buttonTheme;
     }
 
     public Theme setButtonTheme(ComponentTheme buttonTheme) {
         this.buttonTheme = buttonTheme;
+        return this;
+    }
+
+    public ComponentTheme getTextFieldTheme() {
+        return textFieldTheme;
+    }
+
+    public Theme setTextFieldTheme(ComponentTheme textFieldTheme) {
+        this.textFieldTheme = textFieldTheme;
         return this;
     }
 
@@ -53,30 +71,12 @@ public class Theme {
         return this;
     }
 
-    public ComponentTheme getTabTheme() {
-        return tabTheme;
-    }
-
-    public Theme setTabTheme(ComponentTheme tabTheme) {
-        this.tabTheme = tabTheme;
-        return this;
-    }
-
     public ComponentTheme getHeadingTheme() {
         return headingTheme;
     }
 
     public Theme setHeadingTheme(ComponentTheme headingTheme) {
         this.headingTheme = headingTheme;
-        return this;
-    }
-
-    public ComponentTheme getTextFieldTheme() {
-        return textFieldTheme;
-    }
-
-    public Theme setTextFieldTheme(ComponentTheme textFieldTheme) {
-        this.textFieldTheme = textFieldTheme;
         return this;
     }
 

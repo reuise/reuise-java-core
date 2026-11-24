@@ -951,6 +951,7 @@ public abstract class DefaultCoreTopAppBarPart<S extends DefaultCoreTopAppBarPar
     // Implementation
     @Override
     public S setFixed(Boolean fixed, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("fixed", state, fixed);
         return self();
     }
 
@@ -979,6 +980,7 @@ public abstract class DefaultCoreTopAppBarPart<S extends DefaultCoreTopAppBarPar
 
     @Override
     public S setHasNavigationButton(Boolean hasNavigationButton, State state) {
+        if (state != null && getBaseComponentPart() instanceof dev.reuise.core.option.OptionStateTracker) ((dev.reuise.core.option.OptionStateTracker) getBaseComponentPart()).recordOptionState("hasNavigationButton", state, hasNavigationButton);
         this.hasNavigationButton.put(state, hasNavigationButton);
         return self();
     }
