@@ -1,4 +1,5 @@
 package dev.reuise.core.checkbox;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 public interface CoreCheckboxFeatures {
     String getLabel();
 
@@ -7,4 +8,12 @@ public interface CoreCheckboxFeatures {
     boolean isChecked();
 
     CoreCheckboxFeatures setChecked(Boolean checked);
+
+    boolean isLoading();
+
+    CoreCheckboxFeatures setLoading(Boolean loading);
+
+    CoreSkeletonOptions getSkeletonOptions();
+
+    CoreCheckboxFeatures setSkeletonOptions(CoreSkeletonOptions skeletonOptions);
 }

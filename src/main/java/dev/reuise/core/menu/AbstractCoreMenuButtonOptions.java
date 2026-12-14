@@ -1,4 +1,5 @@
 package dev.reuise.core.menu;
+import dev.reuise.core.Alignment;
 import dev.reuise.core.CoreComponentOptions;
 import dev.reuise.core.button.CoreButtonOptions;
 import dev.reuise.core.layout.CoreContainerOptions;
@@ -21,6 +22,8 @@ public abstract class AbstractCoreMenuButtonOptions<S extends AbstractCoreMenuBu
         setDefaultExpanded(false);
         setDefaultActionMenu(false);
         setDefaultShowChevron(true);
+        setDefaultPopupLayer(PopupLayer.INLINE);
+        setDefaultPopupAlignment(Alignment.END);
         return true;
     }
 
@@ -129,6 +132,56 @@ public abstract class AbstractCoreMenuButtonOptions<S extends AbstractCoreMenuBu
     private void setDefaultShowChevron(Boolean showChevron) {
         setDefaultOption("showChevron", showChevron, true);
         setLayoutChildrenShowChevron(showChevron);
+    }
+
+    @Override
+    public PopupLayer getPopupLayer() {
+        return ((PopupLayer) (getOptionValue("popupLayer")));
+    }
+
+    @Override
+    public ComponentOption<PopupLayer> getPopupLayerOption() {
+        return ((ComponentOption<PopupLayer>) (getOption("popupLayer")));
+    }
+
+    @Override
+    public S setPopupLayer(PopupLayer popupLayer) {
+        setOption("popupLayer", popupLayer, true);
+        setLayoutChildrenPopupLayer(popupLayer);
+        return self();
+    }
+
+    protected void setLayoutChildrenPopupLayer(PopupLayer popupLayer) {
+    }
+
+    private void setDefaultPopupLayer(PopupLayer popupLayer) {
+        setDefaultOption("popupLayer", popupLayer, true);
+        setLayoutChildrenPopupLayer(popupLayer);
+    }
+
+    @Override
+    public Alignment getPopupAlignment() {
+        return ((Alignment) (getOptionValue("popupAlignment")));
+    }
+
+    @Override
+    public ComponentOption<Alignment> getPopupAlignmentOption() {
+        return ((ComponentOption<Alignment>) (getOption("popupAlignment")));
+    }
+
+    @Override
+    public S setPopupAlignment(Alignment popupAlignment) {
+        setOption("popupAlignment", popupAlignment, true);
+        setLayoutChildrenPopupAlignment(popupAlignment);
+        return self();
+    }
+
+    protected void setLayoutChildrenPopupAlignment(Alignment popupAlignment) {
+    }
+
+    private void setDefaultPopupAlignment(Alignment popupAlignment) {
+        setDefaultOption("popupAlignment", popupAlignment, true);
+        setLayoutChildrenPopupAlignment(popupAlignment);
     }
 
     @Override

@@ -13,6 +13,7 @@ import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreLabel;
 import dev.reuise.core.text.CoreLabelOptions;
 import dev.reuise.core.theme.Theme;
@@ -57,6 +58,10 @@ public abstract class DefaultCoreCheckboxPart<S extends DefaultCoreCheckboxPart<
     protected CoreBasicCheckbox checkbox;
 
     protected CoreLabel labelContainer;
+
+    protected Boolean loading;
+
+    protected CoreSkeletonOptions skeletonOptions;
 
     protected DefaultCoreCheckboxPart(O options) {
     }
@@ -816,6 +821,8 @@ public abstract class DefaultCoreCheckboxPart<S extends DefaultCoreCheckboxPart<
         // Apply options for default state
         applicator.add(options.getLabelOption(), component::setLabel);
         applicator.add(options.getCheckedOption(), component::setChecked);
+        applicator.add(options.getLoadingOption(), component::setLoading);
+        applicator.add(options.getSkeletonOptionsOption(), component::setSkeletonOptions);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -862,6 +869,28 @@ public abstract class DefaultCoreCheckboxPart<S extends DefaultCoreCheckboxPart<
     }
 
     protected abstract S self();
+
+    @Override
+    public boolean isLoading() {
+        return Boolean.TRUE.equals(loading);
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.loading = loading;
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return skeletonOptions;
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.skeletonOptions = skeletonOptions;
+        return self();
+    }
 
     // Implementation
     public void toggle() {

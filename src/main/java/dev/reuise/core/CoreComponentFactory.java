@@ -58,6 +58,8 @@ import dev.reuise.core.drawer.CoreDrawer;
 import dev.reuise.core.drawer.CoreDrawerOptions;
 import dev.reuise.core.dropzone.CoreDropZone;
 import dev.reuise.core.dropzone.CoreDropZoneOptions;
+import dev.reuise.core.emoji.CoreEmoji;
+import dev.reuise.core.emoji.CoreEmojiOptions;
 import dev.reuise.core.floating.CoreFloatingActionButton;
 import dev.reuise.core.floating.CoreFloatingActionButtonOptions;
 import dev.reuise.core.floating.CoreFloatingPanel;
@@ -161,6 +163,10 @@ import dev.reuise.core.splitcontainer.CoreSplitContainerDividerOptions;
 import dev.reuise.core.splitcontainer.CoreSplitContainerOptions;
 import dev.reuise.core.splitcontainer.CoreSplitContainerPanel;
 import dev.reuise.core.splitcontainer.CoreSplitContainerPanelOptions;
+import dev.reuise.core.stepper.CoreStepper;
+import dev.reuise.core.stepper.CoreStepperOptions;
+import dev.reuise.core.stepper.CoreStepperStep;
+import dev.reuise.core.stepper.CoreStepperStepOptions;
 import dev.reuise.core.table.CoreCheckboxTableCell;
 import dev.reuise.core.table.CoreCheckboxTableCellOptions;
 import dev.reuise.core.table.CoreCheckboxTableColumn;
@@ -214,165 +220,273 @@ import dev.reuise.core.view.CoreSheetViewOptions;
 import dev.reuise.core.view.CoreView;
 import dev.reuise.core.view.CoreViewOptions;
 public interface CoreComponentFactory {
-    CoreCarouselCard createCarouselCard(CoreCarouselCardOptions options);
-
-    CoreCarouselCardOptions createCarouselCardOptions();
-
-    CoreTableFooter createTableFooter(CoreTableFooterOptions options);
-
-    CoreTableFooterOptions createTableFooterOptions();
-
-    CoreTab createTab(CoreTabOptions options);
-
-    CoreTabOptions createTabOptions();
-
-    CoreButton createButton(CoreButtonOptions options);
-
-    CoreButtonOptions createButtonOptions();
-
-    CoreLabel createLabel(CoreLabelOptions options);
-
-    CoreLabelOptions createLabelOptions();
-
-    CoreTextField createTextField(CoreTextFieldOptions options);
-
-    CoreTextFieldOptions createTextFieldOptions();
-
-    CoreTableCell createTableCell(CoreTableCellOptions options);
-
-    CoreTableCellOptions createTableCellOptions();
-
-    CoreAccordion createAccordion(CoreAccordionOptions options);
-
-    CoreAccordionOptions createAccordionOptions();
-
-    CoreSlideContainerEdge createSlideContainerEdge(CoreSlideContainerEdgeOptions options);
-
-    CoreSlideContainerEdgeOptions createSlideContainerEdgeOptions();
-
-    CoreSegmentedTextField createSegmentedTextField(CoreSegmentedTextFieldOptions options);
-
-    CoreSegmentedTextFieldOptions createSegmentedTextFieldOptions();
-
-    CoreListView createListView(CoreListViewOptions options);
-
-    CoreListViewOptions createListViewOptions();
-
-    CoreSelectMenu createSelectMenu(CoreSelectMenuOptions options);
-
-    CoreSelectMenuOptions createSelectMenuOptions();
-
-    CoreSheetView createSheetView(CoreSheetViewOptions options);
-
-    CoreSheetViewOptions createSheetViewOptions();
-
-    CoreFieldSet createFieldSet(CoreFieldSetOptions options);
-
-    CoreFieldSetOptions createFieldSetOptions();
-
-    CoreBasicList createBasicList(CoreBasicListOptions options);
-
-    CoreBasicListOptions createBasicListOptions();
-
-    CoreMenuItem createMenuItem(CoreMenuItemOptions options);
-
-    CoreMenuItemOptions createMenuItemOptions();
-
-    CoreIconLabel createIconLabel(CoreIconLabelOptions options);
-
-    CoreIconLabelOptions createIconLabelOptions();
-
-    CoreLink createLink(CoreLinkOptions options);
-
-    CoreLinkOptions createLinkOptions();
-
-    CoreInlineText createInlineText(CoreInlineTextOptions options);
-
-    CoreInlineTextOptions createInlineTextOptions();
-
-    CoreChipField createChipField(CoreChipFieldOptions options);
-
-    CoreChipFieldOptions createChipFieldOptions();
-
     CoreChip createChip(CoreChipOptions options);
 
     CoreChipOptions createChipOptions();
-
-    CoreBadge createBadge(CoreBadgeOptions options);
-
-    CoreBadgeOptions createBadgeOptions();
-
-    CoreBasicListItem createBasicListItem(CoreBasicListItemOptions options);
-
-    CoreBasicListItemOptions createBasicListItemOptions();
-
-    CoreAccordionItem createAccordionItem(CoreAccordionItemOptions options);
-
-    CoreAccordionItemOptions createAccordionItemOptions();
-
-    CoreFloatingActionButton createFloatingActionButton(CoreFloatingActionButtonOptions options);
-
-    CoreFloatingActionButtonOptions createFloatingActionButtonOptions();
-
-    CoreTabBar createTabBar(CoreTabBarOptions options);
-
-    CoreTabBarOptions createTabBarOptions();
-
-    CoreSlideContainer createSlideContainer(CoreSlideContainerOptions options);
-
-    CoreSlideContainerOptions createSlideContainerOptions();
-
-    CoreCarousel createCarousel(CoreCarouselOptions options);
-
-    CoreCarouselOptions createCarouselOptions();
-
-    CoreMenuButtonItem createMenuButtonItem(CoreMenuButtonItemOptions options);
-
-    CoreMenuButtonItemOptions createMenuButtonItemOptions();
-
-    CoreTableRow createTableRow(CoreTableRowOptions options);
-
-    CoreTableRowOptions createTableRowOptions();
-
-    CoreSkeleton createSkeleton(CoreSkeletonOptions options);
-
-    CoreSkeletonOptions createSkeletonOptions();
-
-    CoreText createText(CoreTextOptions options);
-
-    CoreTextOptions createTextOptions();
-
-    CoreChipGroup createChipGroup(CoreChipGroupOptions options);
-
-    CoreChipGroupOptions createChipGroupOptions();
-
-    CoreOverflowBar createOverflowBar(CoreOverflowBarOptions options);
-
-    CoreOverflowBarOptions createOverflowBarOptions();
-
-    CorePageHeader createPageHeader(CorePageHeaderOptions options);
-
-    CorePageHeaderOptions createPageHeaderOptions();
-
-    CoreCardGrid createCardGrid(CoreCardGridOptions options);
-
-    CoreCardGridOptions createCardGridOptions();
-
-    CoreColumnLayout createColumnLayout(CoreColumnLayoutOptions options);
-
-    CoreColumnLayoutOptions createColumnLayoutOptions();
 
     CoreDialog createDialog(CoreDialogOptions options);
 
     CoreDialogOptions createDialogOptions();
 
+    CoreRegionSelector createRegionSelector(CoreRegionSelectorOptions options);
+
+    CoreRegionSelectorOptions createRegionSelectorOptions();
+
+    CoreMessageDialog createMessageDialog(CoreMessageDialogOptions options);
+
+    CoreMessageDialogOptions createMessageDialogOptions();
+
+    CoreSlideContainerEdge createSlideContainerEdge(CoreSlideContainerEdgeOptions options);
+
+    CoreSlideContainerEdgeOptions createSlideContainerEdgeOptions();
+
+    CoreMultiEmailAddressField createMultiEmailAddressField(CoreMultiEmailAddressFieldOptions options);
+
+    CoreMultiEmailAddressFieldOptions createMultiEmailAddressFieldOptions();
+
+    CoreSheetLayout createSheetLayout(CoreSheetLayoutOptions options);
+
+    CoreSheetLayoutOptions createSheetLayoutOptions();
+
+    CoreSegmentedTextField createSegmentedTextField(CoreSegmentedTextFieldOptions options);
+
+    CoreSegmentedTextFieldOptions createSegmentedTextFieldOptions();
+
+    CoreScrollableContainerEdge createScrollableContainerEdge(CoreScrollableContainerEdgeOptions options);
+
+    CoreScrollableContainerEdgeOptions createScrollableContainerEdgeOptions();
+
+    CoreBadge createBadge(CoreBadgeOptions options);
+
+    CoreBadgeOptions createBadgeOptions();
+
+    CoreDropZone createDropZone(CoreDropZoneOptions options);
+
+    CoreDropZoneOptions createDropZoneOptions();
+
+    CoreNavigationTreeLink createNavigationTreeLink(CoreNavigationTreeLinkOptions options);
+
+    CoreNavigationTreeLinkOptions createNavigationTreeLinkOptions();
+
+    CoreTopAppBar createTopAppBar(CoreTopAppBarOptions options);
+
+    CoreTopAppBarOptions createTopAppBarOptions();
+
+    CoreTableRow createTableRow(CoreTableRowOptions options);
+
+    CoreTableRowOptions createTableRowOptions();
+
+    CoreCard createCard(CoreCardOptions options);
+
+    CoreCardOptions createCardOptions();
+
+    CoreSelectMenu createSelectMenu(CoreSelectMenuOptions options);
+
+    CoreSelectMenuOptions createSelectMenuOptions();
+
+    CorePageHeader createPageHeader(CorePageHeaderOptions options);
+
+    CorePageHeaderOptions createPageHeaderOptions();
+
+    CoreCheckboxTableColumn createCheckboxTableColumn(CoreCheckboxTableColumnOptions options);
+
+    CoreCheckboxTableColumnOptions createCheckboxTableColumnOptions();
+
+    CoreBottomAppBar createBottomAppBar(CoreBottomAppBarOptions options);
+
+    CoreBottomAppBarOptions createBottomAppBarOptions();
+
+    CoreHeading createHeading(CoreHeadingOptions options);
+
+    CoreHeadingOptions createHeadingOptions();
+
+    CoreSearchField createSearchField(CoreSearchFieldOptions options);
+
+    CoreSearchFieldOptions createSearchFieldOptions();
+
+    CoreCardGrid createCardGrid(CoreCardGridOptions options);
+
+    CoreCardGridOptions createCardGridOptions();
+
+    CoreTable createTable(CoreTableOptions options);
+
+    CoreTableOptions createTableOptions();
+
+    CoreFloatingActionButton createFloatingActionButton(CoreFloatingActionButtonOptions options);
+
+    CoreFloatingActionButtonOptions createFloatingActionButtonOptions();
+
+    CoreLabel createLabel(CoreLabelOptions options);
+
+    CoreLabelOptions createLabelOptions();
+
+    CoreIcon createIcon(CoreIconOptions options);
+
+    CoreIconOptions createIconOptions();
+
+    CoreCurrencySelector createCurrencySelector(CoreCurrencySelectorOptions options);
+
+    CoreCurrencySelectorOptions createCurrencySelectorOptions();
+
+    CoreOverflowBar createOverflowBar(CoreOverflowBarOptions options);
+
+    CoreOverflowBarOptions createOverflowBarOptions();
+
+    CoreTableFooter createTableFooter(CoreTableFooterOptions options);
+
+    CoreTableFooterOptions createTableFooterOptions();
+
+    CoreAudioPlayer createAudioPlayer(CoreAudioPlayerOptions options);
+
+    CoreAudioPlayerOptions createAudioPlayerOptions();
+
+    CoreView createView(CoreViewOptions options);
+
+    CoreViewOptions createViewOptions();
+
+    CoreCarouselCard createCarouselCard(CoreCarouselCardOptions options);
+
+    CoreCarouselCardOptions createCarouselCardOptions();
+
+    CoreTableColumnGroup createTableColumnGroup(CoreTableColumnGroupOptions options);
+
+    CoreTableColumnGroupOptions createTableColumnGroupOptions();
+
+    CoreTab createTab(CoreTabOptions options);
+
+    CoreTabOptions createTabOptions();
+
+    CoreRotatingText createRotatingText(CoreRotatingTextOptions options);
+
+    CoreRotatingTextOptions createRotatingTextOptions();
+
+    CoreTableHeaderCell createTableHeaderCell(CoreTableHeaderCellOptions options);
+
+    CoreTableHeaderCellOptions createTableHeaderCellOptions();
+
+    CoreButton createButton(CoreButtonOptions options);
+
+    CoreButtonOptions createButtonOptions();
+
+    CoreFloatingPanel createFloatingPanel(CoreFloatingPanelOptions options);
+
+    CoreFloatingPanelOptions createFloatingPanelOptions();
+
+    CoreAppLayout createAppLayout(CoreAppLayoutOptions options);
+
+    CoreAppLayoutOptions createAppLayoutOptions();
+
+    CoreBasicInputField createBasicInputField(CoreBasicInputFieldOptions options);
+
+    CoreBasicInputFieldOptions createBasicInputFieldOptions();
+
+    CoreEmoji createEmoji(CoreEmojiOptions options);
+
+    CoreEmojiOptions createEmojiOptions();
+
+    CoreAvatar createAvatar(CoreAvatarOptions options);
+
+    CoreAvatarOptions createAvatarOptions();
+
+    CoreNavigationTree createNavigationTree(CoreNavigationTreeOptions options);
+
+    CoreNavigationTreeOptions createNavigationTreeOptions();
+
+    CoreTableHeaderRow createTableHeaderRow(CoreTableHeaderRowOptions options);
+
+    CoreTableHeaderRowOptions createTableHeaderRowOptions();
+
+    CoreIconLabel createIconLabel(CoreIconLabelOptions options);
+
+    CoreIconLabelOptions createIconLabelOptions();
+
+    CoreNavigationTreeGroup createNavigationTreeGroup(CoreNavigationTreeGroupOptions options);
+
+    CoreNavigationTreeGroupOptions createNavigationTreeGroupOptions();
+
+    CoreContainer createContainer(CoreContainerOptions options);
+
+    CoreContainerOptions createContainerOptions();
+
     CoreDivider createDivider(CoreDividerOptions options);
 
     CoreDividerOptions createDividerOptions();
 
-    CoreSplitContainerPanel createSplitContainerPanel(CoreSplitContainerPanelOptions options);
+    CorePasswordField createPasswordField(CorePasswordFieldOptions options);
 
-    CoreSplitContainerPanelOptions createSplitContainerPanelOptions();
+    CorePasswordFieldOptions createPasswordFieldOptions();
+
+    CoreSkeleton createSkeleton(CoreSkeletonOptions options);
+
+    CoreSkeletonOptions createSkeletonOptions();
+
+    CoreColumnLayout createColumnLayout(CoreColumnLayoutOptions options);
+
+    CoreColumnLayoutOptions createColumnLayoutOptions();
+
+    CoreAccordion createAccordion(CoreAccordionOptions options);
+
+    CoreAccordionOptions createAccordionOptions();
+
+    CoreTabBar createTabBar(CoreTabBarOptions options);
+
+    CoreTabBarOptions createTabBarOptions();
+
+    CoreTextField createTextField(CoreTextFieldOptions options);
+
+    CoreTextFieldOptions createTextFieldOptions();
+
+    CoreScrollableContainer createScrollableContainer(CoreScrollableContainerOptions options);
+
+    CoreScrollableContainerOptions createScrollableContainerOptions();
+
+    CoreTextTrack createTextTrack(CoreTextTrackOptions options);
+
+    CoreTextTrackOptions createTextTrackOptions();
+
+    CoreBasicCheckbox createBasicCheckbox(CoreBasicCheckboxOptions options);
+
+    CoreBasicCheckboxOptions createBasicCheckboxOptions();
+
+    CoreSurface createSurface(CoreSurfaceOptions options);
+
+    CoreSurfaceOptions createSurfaceOptions();
+
+    CoreInlineText createInlineText(CoreInlineTextOptions options);
+
+    CoreInlineTextOptions createInlineTextOptions();
+
+    CoreTextBlock createTextBlock(CoreTextBlockOptions options);
+
+    CoreTextBlockOptions createTextBlockOptions();
+
+    CoreTableCell createTableCell(CoreTableCellOptions options);
+
+    CoreTableCellOptions createTableCellOptions();
+
+    CoreListView createListView(CoreListViewOptions options);
+
+    CoreListViewOptions createListViewOptions();
+
+    CoreAccordionItem createAccordionItem(CoreAccordionItemOptions options);
+
+    CoreAccordionItemOptions createAccordionItemOptions();
+
+    CoreFlexContainer createFlexContainer(CoreFlexContainerOptions options);
+
+    CoreFlexContainerOptions createFlexContainerOptions();
+
+    CoreSplitContainer createSplitContainer(CoreSplitContainerOptions options);
+
+    CoreSplitContainerOptions createSplitContainerOptions();
+
+    CoreTableHeader createTableHeader(CoreTableHeaderOptions options);
+
+    CoreTableHeaderOptions createTableHeaderOptions();
+
+    CoreParagraph createParagraph(CoreParagraphOptions options);
+
+    CoreParagraphOptions createParagraphOptions();
 
     CoreRowLayout createRowLayout(CoreRowLayoutOptions options);
 
@@ -382,261 +496,165 @@ public interface CoreComponentFactory {
 
     CoreListItemOptions createListItemOptions();
 
-    CoreTableBody createTableBody(CoreTableBodyOptions options);
-
-    CoreTableBodyOptions createTableBodyOptions();
-
-    CoreTableColumnGroup createTableColumnGroup(CoreTableColumnGroupOptions options);
-
-    CoreTableColumnGroupOptions createTableColumnGroupOptions();
-
-    CoreBottomAppBar createBottomAppBar(CoreBottomAppBarOptions options);
-
-    CoreBottomAppBarOptions createBottomAppBarOptions();
-
-    CoreView createView(CoreViewOptions options);
-
-    CoreViewOptions createViewOptions();
-
-    CoreParentComponent createParentComponent(CoreParentComponentPartOptions options);
-
-    CoreParentComponentOptions createParentComponentOptions();
-
-    CoreDrawer createDrawer(CoreDrawerOptions options);
-
-    CoreDrawerOptions createDrawerOptions();
-
-    CoreFilterChip createFilterChip(CoreFilterChipOptions options);
-
-    CoreFilterChipOptions createFilterChipOptions();
-
-    CoreDropZone createDropZone(CoreDropZoneOptions options);
-
-    CoreDropZoneOptions createDropZoneOptions();
-
-    CoreRegionSelector createRegionSelector(CoreRegionSelectorOptions options);
-
-    CoreRegionSelectorOptions createRegionSelectorOptions();
-
-    CoreMenuDivider createMenuDivider(CoreMenuDividerOptions options);
-
-    CoreMenuDividerOptions createMenuDividerOptions();
-
-    CoreNavigationTree createNavigationTree(CoreNavigationTreeOptions options);
-
-    CoreNavigationTreeOptions createNavigationTreeOptions();
-
     CoreMenu createMenu(CoreMenuOptions options);
 
     CoreMenuOptions createMenuOptions();
 
-    CoreIconButton createIconButton(CoreIconButtonOptions options);
+    CoreTableBody createTableBody(CoreTableBodyOptions options);
 
-    CoreIconButtonOptions createIconButtonOptions();
-
-    CoreTableHeaderRow createTableHeaderRow(CoreTableHeaderRowOptions options);
-
-    CoreTableHeaderRowOptions createTableHeaderRowOptions();
-
-    CoreTableHeaderCell createTableHeaderCell(CoreTableHeaderCellOptions options);
-
-    CoreTableHeaderCellOptions createTableHeaderCellOptions();
-
-    CoreSheetLayout createSheetLayout(CoreSheetLayoutOptions options);
-
-    CoreSheetLayoutOptions createSheetLayoutOptions();
-
-    CoreScrollableContainer createScrollableContainer(CoreScrollableContainerOptions options);
-
-    CoreScrollableContainerOptions createScrollableContainerOptions();
+    CoreTableBodyOptions createTableBodyOptions();
 
     CoreChatBox createChatBox(CoreChatBoxOptions options);
 
     CoreChatBoxOptions createChatBoxOptions();
 
-    CoreFlexContainer createFlexContainer(CoreFlexContainerOptions options);
+    CoreMenuItem createMenuItem(CoreMenuItemOptions options);
 
-    CoreFlexContainerOptions createFlexContainerOptions();
+    CoreMenuItemOptions createMenuItemOptions();
 
-    CoreVideoPlayer createVideoPlayer(CoreVideoPlayerOptions options);
+    CoreSlideContainer createSlideContainer(CoreSlideContainerOptions options);
 
-    CoreVideoPlayerOptions createVideoPlayerOptions();
+    CoreSlideContainerOptions createSlideContainerOptions();
 
-    CoreBasicCheckbox createBasicCheckbox(CoreBasicCheckboxOptions options);
+    CoreLink createLink(CoreLinkOptions options);
 
-    CoreBasicCheckboxOptions createBasicCheckboxOptions();
+    CoreLinkOptions createLinkOptions();
 
-    CoreMultiEmailAddressField createMultiEmailAddressField(CoreMultiEmailAddressFieldOptions options);
+    CoreFilterChip createFilterChip(CoreFilterChipOptions options);
 
-    CoreMultiEmailAddressFieldOptions createMultiEmailAddressFieldOptions();
-
-    CoreSurface createSurface(CoreSurfaceOptions options);
-
-    CoreSurfaceOptions createSurfaceOptions();
-
-    CoreAppLayout createAppLayout(CoreAppLayoutOptions options);
-
-    CoreAppLayoutOptions createAppLayoutOptions();
-
-    CoreMenuButton createMenuButton(CoreMenuButtonOptions options);
-
-    CoreMenuButtonOptions createMenuButtonOptions();
-
-    CoreScrollableContainerEdge createScrollableContainerEdge(CoreScrollableContainerEdgeOptions options);
-
-    CoreScrollableContainerEdgeOptions createScrollableContainerEdgeOptions();
-
-    CoreNavigationTreeLink createNavigationTreeLink(CoreNavigationTreeLinkOptions options);
-
-    CoreNavigationTreeLinkOptions createNavigationTreeLinkOptions();
-
-    CoreAudioPlayer createAudioPlayer(CoreAudioPlayerOptions options);
-
-    CoreAudioPlayerOptions createAudioPlayerOptions();
-
-    CoreSplitContainerDivider createSplitContainerDivider(CoreSplitContainerDividerOptions options);
-
-    CoreSplitContainerDividerOptions createSplitContainerDividerOptions();
-
-    CoreConsentBanner createConsentBanner(CoreConsentBannerOptions options);
-
-    CoreConsentBannerOptions createConsentBannerOptions();
-
-    CoreFloatingPanel createFloatingPanel(CoreFloatingPanelOptions options);
-
-    CoreFloatingPanelOptions createFloatingPanelOptions();
-
-    CoreLineBreak createLineBreak(CoreLineBreakOptions options);
-
-    CoreLineBreakOptions createLineBreakOptions();
-
-    CoreAppLayoutBody createAppLayoutBody(CoreAppLayoutBodyOptions options);
-
-    CoreAppLayoutBodyOptions createAppLayoutBodyOptions();
-
-    CoreCheckboxTableCell createCheckboxTableCell(CoreCheckboxTableCellOptions options);
-
-    CoreCheckboxTableCellOptions createCheckboxTableCellOptions();
-
-    CoreCard createCard(CoreCardOptions options);
-
-    CoreCardOptions createCardOptions();
-
-    CoreHeading createHeading(CoreHeadingOptions options);
-
-    CoreHeadingOptions createHeadingOptions();
-
-    CoreBanner createBanner(CoreBannerOptions options);
-
-    CoreBannerOptions createBannerOptions();
-
-    CoreAvatar createAvatar(CoreAvatarOptions options);
-
-    CoreAvatarOptions createAvatarOptions();
-
-    CoreNavigationTreeGroup createNavigationTreeGroup(CoreNavigationTreeGroupOptions options);
-
-    CoreNavigationTreeGroupOptions createNavigationTreeGroupOptions();
-
-    CoreImage createImage(CoreImageOptions options);
-
-    CoreImageOptions createImageOptions();
-
-    CoreTextBlock createTextBlock(CoreTextBlockOptions options);
-
-    CoreTextBlockOptions createTextBlockOptions();
-
-    CoreTableHeader createTableHeader(CoreTableHeaderOptions options);
-
-    CoreTableHeaderOptions createTableHeaderOptions();
-
-    CoreProgressIndicator createProgressIndicator(CoreProgressIndicatorOptions options);
-
-    CoreProgressIndicatorOptions createProgressIndicatorOptions();
-
-    CoreParagraph createParagraph(CoreParagraphOptions options);
-
-    CoreParagraphOptions createParagraphOptions();
-
-    CoreTable createTable(CoreTableOptions options);
-
-    CoreTableOptions createTableOptions();
-
-    CoreBaseComponent createBaseComponent(CoreBaseComponentPartOptions options);
-
-    CoreBaseComponentOptions createBaseComponentOptions();
-
-    CoreCheckboxTableColumn createCheckboxTableColumn(CoreCheckboxTableColumnOptions options);
-
-    CoreCheckboxTableColumnOptions createCheckboxTableColumnOptions();
-
-    CoreBasicInputField createBasicInputField(CoreBasicInputFieldOptions options);
-
-    CoreBasicInputFieldOptions createBasicInputFieldOptions();
-
-    CoreSplitContainer createSplitContainer(CoreSplitContainerOptions options);
-
-    CoreSplitContainerOptions createSplitContainerOptions();
-
-    CoreMessageDialog createMessageDialog(CoreMessageDialogOptions options);
-
-    CoreMessageDialogOptions createMessageDialogOptions();
-
-    CoreMediaPlayer createMediaPlayer(CoreMediaPlayerOptions options);
-
-    CoreMediaPlayerOptions createMediaPlayerOptions();
-
-    CoreCheckbox createCheckbox(CoreCheckboxOptions options);
-
-    CoreCheckboxOptions createCheckboxOptions();
-
-    CoreScrollableContainerScrollArea createScrollableContainerScrollArea(CoreScrollableContainerScrollAreaOptions options);
-
-    CoreScrollableContainerScrollAreaOptions createScrollableContainerScrollAreaOptions();
+    CoreFilterChipOptions createFilterChipOptions();
 
     CoreNavigationLink createNavigationLink(CoreNavigationLinkOptions options);
 
     CoreNavigationLinkOptions createNavigationLinkOptions();
 
-    CoreCurrencySelector createCurrencySelector(CoreCurrencySelectorOptions options);
+    CoreIconButton createIconButton(CoreIconButtonOptions options);
 
-    CoreCurrencySelectorOptions createCurrencySelectorOptions();
+    CoreIconButtonOptions createIconButtonOptions();
 
-    CoreRotatingText createRotatingText(CoreRotatingTextOptions options);
+    CoreMenuButtonItem createMenuButtonItem(CoreMenuButtonItemOptions options);
 
-    CoreRotatingTextOptions createRotatingTextOptions();
-
-    CoreTextTrack createTextTrack(CoreTextTrackOptions options);
-
-    CoreTextTrackOptions createTextTrackOptions();
-
-    CoreContainer createContainer(CoreContainerOptions options);
-
-    CoreContainerOptions createContainerOptions();
-
-    CoreSearchField createSearchField(CoreSearchFieldOptions options);
-
-    CoreSearchFieldOptions createSearchFieldOptions();
-
-    CoreTableColumn createTableColumn(CoreTableColumnOptions options);
-
-    CoreTableColumnOptions createTableColumnOptions();
-
-    CorePasswordField createPasswordField(CorePasswordFieldOptions options);
-
-    CorePasswordFieldOptions createPasswordFieldOptions();
+    CoreMenuButtonItemOptions createMenuButtonItemOptions();
 
     CoreButtonBar createButtonBar(CoreButtonBarOptions options);
 
     CoreButtonBarOptions createButtonBarOptions();
 
-    CoreTopAppBar createTopAppBar(CoreTopAppBarOptions options);
+    CoreChipGroup createChipGroup(CoreChipGroupOptions options);
 
-    CoreTopAppBarOptions createTopAppBarOptions();
+    CoreChipGroupOptions createChipGroupOptions();
 
-    CoreIcon createIcon(CoreIconOptions options);
+    CoreText createText(CoreTextOptions options);
 
-    CoreIconOptions createIconOptions();
+    CoreTextOptions createTextOptions();
+
+    CoreSplitContainerPanel createSplitContainerPanel(CoreSplitContainerPanelOptions options);
+
+    CoreSplitContainerPanelOptions createSplitContainerPanelOptions();
+
+    CoreSplitContainerDivider createSplitContainerDivider(CoreSplitContainerDividerOptions options);
+
+    CoreSplitContainerDividerOptions createSplitContainerDividerOptions();
+
+    CoreFieldSet createFieldSet(CoreFieldSetOptions options);
+
+    CoreFieldSetOptions createFieldSetOptions();
+
+    CoreStepper createStepper(CoreStepperOptions options);
+
+    CoreStepperOptions createStepperOptions();
+
+    CoreCheckbox createCheckbox(CoreCheckboxOptions options);
+
+    CoreCheckboxOptions createCheckboxOptions();
+
+    CoreBasicListItem createBasicListItem(CoreBasicListItemOptions options);
+
+    CoreBasicListItemOptions createBasicListItemOptions();
+
+    CoreBanner createBanner(CoreBannerOptions options);
+
+    CoreBannerOptions createBannerOptions();
+
+    CoreCarousel createCarousel(CoreCarouselOptions options);
+
+    CoreCarouselOptions createCarouselOptions();
+
+    CoreParentComponent createParentComponent(CoreParentComponentPartOptions options);
+
+    CoreParentComponentOptions createParentComponentOptions();
+
+    CoreLineBreak createLineBreak(CoreLineBreakOptions options);
+
+    CoreLineBreakOptions createLineBreakOptions();
+
+    CoreStepperStep createStepperStep(CoreStepperStepOptions options);
+
+    CoreStepperStepOptions createStepperStepOptions();
+
+    CoreVideoPlayer createVideoPlayer(CoreVideoPlayerOptions options);
+
+    CoreVideoPlayerOptions createVideoPlayerOptions();
+
+    CoreBaseComponent createBaseComponent(CoreBaseComponentPartOptions options);
+
+    CoreBaseComponentOptions createBaseComponentOptions();
+
+    CoreImage createImage(CoreImageOptions options);
+
+    CoreImageOptions createImageOptions();
+
+    CoreAppLayoutBody createAppLayoutBody(CoreAppLayoutBodyOptions options);
+
+    CoreAppLayoutBodyOptions createAppLayoutBodyOptions();
+
+    CoreProgressIndicator createProgressIndicator(CoreProgressIndicatorOptions options);
+
+    CoreProgressIndicatorOptions createProgressIndicatorOptions();
+
+    CoreBasicList createBasicList(CoreBasicListOptions options);
+
+    CoreBasicListOptions createBasicListOptions();
+
+    CoreDrawer createDrawer(CoreDrawerOptions options);
+
+    CoreDrawerOptions createDrawerOptions();
+
+    CoreMediaPlayer createMediaPlayer(CoreMediaPlayerOptions options);
+
+    CoreMediaPlayerOptions createMediaPlayerOptions();
+
+    CoreScrollableContainerScrollArea createScrollableContainerScrollArea(CoreScrollableContainerScrollAreaOptions options);
+
+    CoreScrollableContainerScrollAreaOptions createScrollableContainerScrollAreaOptions();
+
+    CoreCheckboxTableCell createCheckboxTableCell(CoreCheckboxTableCellOptions options);
+
+    CoreCheckboxTableCellOptions createCheckboxTableCellOptions();
+
+    CoreTableColumn createTableColumn(CoreTableColumnOptions options);
+
+    CoreTableColumnOptions createTableColumnOptions();
+
+    CoreConsentBanner createConsentBanner(CoreConsentBannerOptions options);
+
+    CoreConsentBannerOptions createConsentBannerOptions();
+
+    CoreChipField createChipField(CoreChipFieldOptions options);
+
+    CoreChipFieldOptions createChipFieldOptions();
+
+    CoreMenuButton createMenuButton(CoreMenuButtonOptions options);
+
+    CoreMenuButtonOptions createMenuButtonOptions();
+
+    CoreMenuDivider createMenuDivider(CoreMenuDividerOptions options);
+
+    CoreMenuDividerOptions createMenuDividerOptions();
+
+    CoreSheetView createSheetView(CoreSheetViewOptions options);
+
+    CoreSheetViewOptions createSheetViewOptions();
 
     void setRootComponent(RootComponent rootComponent);
 

@@ -2,17 +2,17 @@ package dev.reuise.core.theme;
 public class Theme {
     protected ComponentTheme globalTheme;
 
+    protected ComponentTheme dialogTheme;
+
+    protected ComponentTheme headingTheme;
+
     protected ComponentTheme tabTheme;
 
     protected ComponentTheme buttonTheme;
 
     protected ComponentTheme textFieldTheme;
 
-    protected ComponentTheme dialogTheme;
-
     protected ComponentTheme surfaceTheme;
-
-    protected ComponentTheme headingTheme;
 
     public Theme() {
     }
@@ -23,6 +23,24 @@ public class Theme {
 
     public Theme setGlobalTheme(ComponentTheme globalTheme) {
         this.globalTheme = globalTheme;
+        return this;
+    }
+
+    public ComponentTheme getDialogTheme() {
+        return dialogTheme;
+    }
+
+    public Theme setDialogTheme(ComponentTheme dialogTheme) {
+        this.dialogTheme = dialogTheme;
+        return this;
+    }
+
+    public ComponentTheme getHeadingTheme() {
+        return headingTheme;
+    }
+
+    public Theme setHeadingTheme(ComponentTheme headingTheme) {
+        this.headingTheme = headingTheme;
         return this;
     }
 
@@ -53,30 +71,12 @@ public class Theme {
         return this;
     }
 
-    public ComponentTheme getDialogTheme() {
-        return dialogTheme;
-    }
-
-    public Theme setDialogTheme(ComponentTheme dialogTheme) {
-        this.dialogTheme = dialogTheme;
-        return this;
-    }
-
     public ComponentTheme getSurfaceTheme() {
         return surfaceTheme;
     }
 
     public Theme setSurfaceTheme(ComponentTheme surfaceTheme) {
         this.surfaceTheme = surfaceTheme;
-        return this;
-    }
-
-    public ComponentTheme getHeadingTheme() {
-        return headingTheme;
-    }
-
-    public Theme setHeadingTheme(ComponentTheme headingTheme) {
-        this.headingTheme = headingTheme;
         return this;
     }
 

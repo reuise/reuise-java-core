@@ -9,6 +9,7 @@ import dev.reuise.core.menu.CoreMenuItem;
 import dev.reuise.core.menu.CoreMenuOptions;
 import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.ComponentOption;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import java.util.List;
 // Placeholder here??
 // Label here??
@@ -16,6 +17,18 @@ import java.util.List;
 // ReadOnly here??
 // Size here??
 public interface CoreSelectMenuPartOptions {
+    boolean isLoading();
+
+    ComponentOption<Boolean> getLoadingOption();
+
+    CoreSelectMenuPartOptions setLoading(Boolean loading);
+
+    CoreSkeletonOptions getSkeletonOptions();
+
+    ComponentOption<CoreSkeletonOptions> getSkeletonOptionsOption();
+
+    CoreSelectMenuPartOptions setSkeletonOptions(CoreSkeletonOptions skeletonOptions);
+
     List<CoreMenuItem> getItems();
 
     ComponentOption<List<CoreMenuItem>> getItemsOption();

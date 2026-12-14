@@ -1,4 +1,5 @@
 package dev.reuise.core.menu;
+import dev.reuise.core.Alignment;
 import dev.reuise.core.ComponentPart;
 import dev.reuise.core.ComponentType;
 import dev.reuise.core.CoreComponent;
@@ -89,6 +90,10 @@ public abstract class DefaultCoreMenuButtonPart<S extends DefaultCoreMenuButtonP
     protected Boolean actionMenu;
 
     protected Boolean showChevron;
+
+    protected PopupLayer popupLayer;
+
+    protected Alignment popupAlignment;
 
     protected DefaultCoreMenuButtonPart(O options) {
     }
@@ -1263,6 +1268,8 @@ public abstract class DefaultCoreMenuButtonPart<S extends DefaultCoreMenuButtonP
         applicator.add(options.getExpandedOption(), component::setExpanded);
         applicator.add(options.getActionMenuOption(), component::setActionMenu);
         applicator.add(options.getShowChevronOption(), component::setShowChevron);
+        applicator.add(options.getPopupLayerOption(), component::setPopupLayer);
+        applicator.add(options.getPopupAlignmentOption(), component::setPopupAlignment);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -1317,6 +1324,28 @@ public abstract class DefaultCoreMenuButtonPart<S extends DefaultCoreMenuButtonP
     @Override
     public S setShowChevron(Boolean showChevron) {
         this.showChevron = showChevron;
+        return self();
+    }
+
+    @Override
+    public PopupLayer getPopupLayer() {
+        return popupLayer;
+    }
+
+    @Override
+    public S setPopupLayer(PopupLayer popupLayer) {
+        this.popupLayer = popupLayer;
+        return self();
+    }
+
+    @Override
+    public Alignment getPopupAlignment() {
+        return popupAlignment;
+    }
+
+    @Override
+    public S setPopupAlignment(Alignment popupAlignment) {
+        this.popupAlignment = popupAlignment;
         return self();
     }
 

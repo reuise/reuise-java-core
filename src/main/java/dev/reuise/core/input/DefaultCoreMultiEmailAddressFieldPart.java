@@ -15,6 +15,7 @@ import dev.reuise.core.layout.CoreContainer;
 import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreInlineText;
 import dev.reuise.core.text.CoreLabel;
 import dev.reuise.core.theme.Theme;
@@ -25,6 +26,8 @@ import java.util.function.Function;
 // Option: Values - CORE
 // Option: Delimiters - CORE
 // Option: AllowDuplicates - CORE
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Size - CORE
 // Option: SupportingText - CORE
 // Option: Label - CORE
@@ -245,6 +248,28 @@ public abstract class DefaultCoreMultiEmailAddressFieldPart<S extends DefaultCor
     @Override
     public void removeAll() {
         chipFieldPart.removeAll();
+    }
+
+    @Override
+    public boolean isLoading() {
+        return textFieldPart.isLoading();
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.textFieldPart.setLoading(loading);
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return textFieldPart.getSkeletonOptions();
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.textFieldPart.setSkeletonOptions(skeletonOptions);
+        return self();
     }
 
     @Override

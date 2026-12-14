@@ -74,6 +74,8 @@ public abstract class DefaultCoreNavigationTreeLinkPart<S extends DefaultCoreNav
 
     protected CoreListItem item;
 
+    protected Boolean selected;
+
     protected DefaultCoreNavigationTreeLinkPart(O options) {
     }
 
@@ -852,6 +854,7 @@ public abstract class DefaultCoreNavigationTreeLinkPart<S extends DefaultCoreNav
 
         // Apply options for default state
         applicator.add(options.getLabelOption(), component::setLabel);
+        applicator.add(options.getSelectedOption(), component::setSelected);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -872,4 +875,15 @@ public abstract class DefaultCoreNavigationTreeLinkPart<S extends DefaultCoreNav
     }
 
     protected abstract S self();
+
+    @Override
+    public boolean isSelected() {
+        return Boolean.TRUE.equals(selected);
+    }
+
+    @Override
+    public S setSelected(Boolean selected) {
+        this.selected = selected;
+        return self();
+    }
 }

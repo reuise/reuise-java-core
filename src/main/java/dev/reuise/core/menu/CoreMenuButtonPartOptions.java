@@ -1,4 +1,5 @@
 package dev.reuise.core.menu;
+import dev.reuise.core.Alignment;
 import dev.reuise.core.CoreComponentFactory;
 import dev.reuise.core.State;
 import dev.reuise.core.button.CoreButton;
@@ -31,6 +32,18 @@ public interface CoreMenuButtonPartOptions {
     ComponentOption<Boolean> getShowChevronOption();
 
     CoreMenuButtonPartOptions setShowChevron(Boolean showChevron);
+
+    PopupLayer getPopupLayer();
+
+    ComponentOption<PopupLayer> getPopupLayerOption();
+
+    CoreMenuButtonPartOptions setPopupLayer(PopupLayer popupLayer);
+
+    Alignment getPopupAlignment();
+
+    ComponentOption<Alignment> getPopupAlignmentOption();
+
+    CoreMenuButtonPartOptions setPopupAlignment(Alignment popupAlignment);
 
     <T> void setDefaultOption(String option, T value);
 

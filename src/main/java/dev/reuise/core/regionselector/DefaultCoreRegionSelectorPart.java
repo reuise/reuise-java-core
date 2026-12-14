@@ -18,12 +18,15 @@ import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
 import dev.reuise.core.selectmenu.CoreSelectMenuPart;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.theme.Theme;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Items - CORE
 // Option: Children - CORE
 // Option: Mounted - CORE
@@ -125,6 +128,28 @@ public abstract class DefaultCoreRegionSelectorPart<S extends DefaultCoreRegionS
         // Layout children (indirect)
         textField = getTextField();
         menu = getMenu();
+    }
+
+    @Override
+    public boolean isLoading() {
+        return selectMenuPart.isLoading();
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.selectMenuPart.setLoading(loading);
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return selectMenuPart.getSkeletonOptions();
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.selectMenuPart.setSkeletonOptions(skeletonOptions);
+        return self();
     }
 
     @Override

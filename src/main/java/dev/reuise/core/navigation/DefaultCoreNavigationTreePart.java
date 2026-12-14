@@ -91,6 +91,14 @@ public abstract class DefaultCoreNavigationTreePart<S extends DefaultCoreNavigat
 
     private CoreBaseComponentPart baseComponentPart;
 
+    protected Boolean rowHighlight;
+
+    protected Integer selectedFontWeight;
+
+    protected Boolean autoSelect;
+
+    protected Boolean expandSelected;
+
     protected DefaultCoreNavigationTreePart(O options) {
     }
 
@@ -1435,6 +1443,15 @@ public abstract class DefaultCoreNavigationTreePart<S extends DefaultCoreNavigat
     }
 
     public void applyOptions(O options, OptionApplicator applicator, Collection<State> states) {
+        CoreNavigationTreePart component = ((CoreNavigationTreePart) (options.getComponent()));
+        if (component == null)
+            System.out.println("component is null");
+
+        // Apply options for default state
+        applicator.add(options.getRowHighlightOption(), component::setRowHighlight);
+        applicator.add(options.getSelectedFontWeightOption(), component::setSelectedFontWeight);
+        applicator.add(options.getAutoSelectOption(), component::setAutoSelect);
+        applicator.add(options.getExpandSelectedOption(), component::setExpandSelected);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -1442,4 +1459,48 @@ public abstract class DefaultCoreNavigationTreePart<S extends DefaultCoreNavigat
     }
 
     protected abstract S self();
+
+    @Override
+    public boolean isRowHighlight() {
+        return Boolean.TRUE.equals(rowHighlight);
+    }
+
+    @Override
+    public S setRowHighlight(Boolean rowHighlight) {
+        this.rowHighlight = rowHighlight;
+        return self();
+    }
+
+    @Override
+    public Integer getSelectedFontWeight() {
+        return selectedFontWeight;
+    }
+
+    @Override
+    public S setSelectedFontWeight(Integer selectedFontWeight) {
+        this.selectedFontWeight = selectedFontWeight;
+        return self();
+    }
+
+    @Override
+    public boolean isAutoSelect() {
+        return Boolean.TRUE.equals(autoSelect);
+    }
+
+    @Override
+    public S setAutoSelect(Boolean autoSelect) {
+        this.autoSelect = autoSelect;
+        return self();
+    }
+
+    @Override
+    public boolean isExpandSelected() {
+        return Boolean.TRUE.equals(expandSelected);
+    }
+
+    @Override
+    public S setExpandSelected(Boolean expandSelected) {
+        this.expandSelected = expandSelected;
+        return self();
+    }
 }

@@ -22,6 +22,7 @@ public abstract class AbstractCoreNavigationTreeLinkOptions<S extends AbstractCo
     public boolean onPreInitialize() {
         startIconOptions = getStartIconOptions();
         endIconOptions = getEndIconOptions();
+        setDefaultSelected(false);
         return true;
     }
 
@@ -55,6 +56,31 @@ public abstract class AbstractCoreNavigationTreeLinkOptions<S extends AbstractCo
     private void setDefaultLabel(String label) {
         setDefaultOption("label", label);
         setLayoutChildrenLabel(label);
+    }
+
+    @Override
+    public boolean isSelected() {
+        return Boolean.TRUE.equals(getOptionValue("selected"));
+    }
+
+    @Override
+    public ComponentOption<Boolean> getSelectedOption() {
+        return ((ComponentOption<Boolean>) (getOption("selected")));
+    }
+
+    @Override
+    public S setSelected(Boolean selected) {
+        setOption("selected", selected, true);
+        setLayoutChildrenSelected(selected);
+        return self();
+    }
+
+    protected void setLayoutChildrenSelected(Boolean selected) {
+    }
+
+    private void setDefaultSelected(Boolean selected) {
+        setDefaultOption("selected", selected, true);
+        setLayoutChildrenSelected(selected);
     }
 
     @Override

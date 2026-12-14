@@ -22,6 +22,18 @@ public interface CoreAccordionItemPartOptions {
 
     CoreAccordionItemPartOptions setToggleAtEnd(Boolean toggleAtEnd);
 
+    boolean isHeadingLabel();
+
+    ComponentOption<Boolean> getHeadingLabelOption();
+
+    CoreAccordionItemPartOptions setHeadingLabel(Boolean headingLabel);
+
+    Integer getLabelFontWeight();
+
+    ComponentOption<Integer> getLabelFontWeightOption();
+
+    CoreAccordionItemPartOptions setLabelFontWeight(Integer labelFontWeight);
+
     <T> void setDefaultOption(String option, T value);
 
     <T> void setDefaultOption(String option, T value, boolean force);

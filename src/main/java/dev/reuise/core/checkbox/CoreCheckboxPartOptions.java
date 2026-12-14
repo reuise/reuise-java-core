@@ -3,6 +3,7 @@ import dev.reuise.core.CoreComponentFactory;
 import dev.reuise.core.State;
 import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.ComponentOption;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreLabel;
 import dev.reuise.core.text.CoreLabelOptions;
 // Size here??
@@ -18,6 +19,18 @@ public interface CoreCheckboxPartOptions {
     ComponentOption<Boolean> getCheckedOption();
 
     CoreCheckboxPartOptions setChecked(Boolean checked);
+
+    boolean isLoading();
+
+    ComponentOption<Boolean> getLoadingOption();
+
+    CoreCheckboxPartOptions setLoading(Boolean loading);
+
+    CoreSkeletonOptions getSkeletonOptions();
+
+    ComponentOption<CoreSkeletonOptions> getSkeletonOptionsOption();
+
+    CoreCheckboxPartOptions setSkeletonOptions(CoreSkeletonOptions skeletonOptions);
 
     CheckboxSize getSize();
 

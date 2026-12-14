@@ -23,6 +23,7 @@ public abstract class AbstractCoreAccordionItemOptions<S extends AbstractCoreAcc
     public boolean onPreInitialize() {
         setDefaultExpanded(false);
         setDefaultToggleAtEnd(false);
+        setDefaultHeadingLabel(false);
         return true;
     }
 
@@ -77,6 +78,56 @@ public abstract class AbstractCoreAccordionItemOptions<S extends AbstractCoreAcc
     private void setDefaultToggleAtEnd(Boolean toggleAtEnd) {
         setDefaultOption("toggleAtEnd", toggleAtEnd, true);
         setLayoutChildrenToggleAtEnd(toggleAtEnd);
+    }
+
+    @Override
+    public boolean isHeadingLabel() {
+        return Boolean.TRUE.equals(getOptionValue("headingLabel"));
+    }
+
+    @Override
+    public ComponentOption<Boolean> getHeadingLabelOption() {
+        return ((ComponentOption<Boolean>) (getOption("headingLabel")));
+    }
+
+    @Override
+    public S setHeadingLabel(Boolean headingLabel) {
+        setOption("headingLabel", headingLabel, true);
+        setLayoutChildrenHeadingLabel(headingLabel);
+        return self();
+    }
+
+    protected void setLayoutChildrenHeadingLabel(Boolean headingLabel) {
+    }
+
+    private void setDefaultHeadingLabel(Boolean headingLabel) {
+        setDefaultOption("headingLabel", headingLabel, true);
+        setLayoutChildrenHeadingLabel(headingLabel);
+    }
+
+    @Override
+    public Integer getLabelFontWeight() {
+        return ((Integer) (getOptionValue("labelFontWeight")));
+    }
+
+    @Override
+    public ComponentOption<Integer> getLabelFontWeightOption() {
+        return ((ComponentOption<Integer>) (getOption("labelFontWeight")));
+    }
+
+    @Override
+    public S setLabelFontWeight(Integer labelFontWeight) {
+        setOption("labelFontWeight", labelFontWeight, true);
+        setLayoutChildrenLabelFontWeight(labelFontWeight);
+        return self();
+    }
+
+    protected void setLayoutChildrenLabelFontWeight(Integer labelFontWeight) {
+    }
+
+    private void setDefaultLabelFontWeight(Integer labelFontWeight) {
+        setDefaultOption("labelFontWeight", labelFontWeight, true);
+        setLayoutChildrenLabelFontWeight(labelFontWeight);
     }
 
     @Override

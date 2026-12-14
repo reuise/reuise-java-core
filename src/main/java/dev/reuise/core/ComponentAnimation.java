@@ -26,8 +26,24 @@ import java.util.Objects;
  */
 public final class ComponentAnimation {
     public enum Effect { FADE, SLIDE, BLUR }
-    public enum Direction { TOP, RIGHT, BOTTOM, LEFT }
-    public enum Trigger { VIEWPORT, RENDER, MANUAL }
+    /**
+     * Slide origin. {@link #SIDE} is resolved in the browser when the animation
+     * starts: when its layout box shares a row with in-flow siblings (for example the panels of a vertical
+     * {@code SplitContainer}) an element in the left half slides in from the left
+     * and one in the right half from the right, honoring reverse and RTL order.
+     * Geometry ignores transforms. When stacked (column layout, wrapped) or without row
+     * siblings, the run is skipped and content stays visible.
+     */
+    public enum Direction { TOP, RIGHT, BOTTOM, LEFT, SIDE }
+    /**
+     * Start condition. {@link #LOADED} waits until an image ({@code <img>} or the element's first CSS
+     * background image) has loaded and decoded, then runs once; it is meant for {@code fadeIn()}, which
+     * fades from 0 to the element's own opacity (for example an {@code ImagePlacement} opacity). A cached
+     * image starts immediately and a failed load shows the image without animating. Server-rendered images
+     * are hidden only while scripting is available ({@code <html class="js">}); an inline loader starts the
+     * fade before hydration and hydration never restarts it.
+     */
+    public enum Trigger { VIEWPORT, RENDER, MANUAL, LOADED }
     public enum Easing { LINEAR, EASE, EASE_IN, EASE_OUT, EASE_IN_OUT }
 
     private final Effect effect;
@@ -38,9 +54,10 @@ public final class ComponentAnimation {
     private final int delayMillis;
     private final int distancePixels;
     private final int blurPixels;
+    private final int minimumVisiblePixels;
 
     private ComponentAnimation(Effect effect, Direction direction, Trigger trigger, Easing easing,
-            int durationMillis, int delayMillis, int distancePixels, int blurPixels) {
+            int durationMillis, int delayMillis, int distancePixels, int blurPixels, int minimumVisiblePixels) {
         this.effect = Objects.requireNonNull(effect, "effect");
         this.direction = Objects.requireNonNull(direction, "direction");
         this.trigger = Objects.requireNonNull(trigger, "trigger");
@@ -49,6 +66,7 @@ public final class ComponentAnimation {
         this.delayMillis = nonNegative(delayMillis, "delayMillis");
         this.distancePixels = nonNegative(distancePixels, "distancePixels");
         this.blurPixels = nonNegative(blurPixels, "blurPixels");
+        this.minimumVisiblePixels = nonNegative(minimumVisiblePixels, "minimumVisiblePixels");
     }
 
     private static int nonNegative(int value, String name) {
@@ -71,7 +89,7 @@ public final class ComponentAnimation {
 
     private static ComponentAnimation defaults(Effect effect) {
         return new ComponentAnimation(effect, Direction.BOTTOM, Trigger.VIEWPORT, Easing.EASE_OUT,
-                600, 0, 24, 8);
+                600, 0, 24, 8, 0);
     }
 
     public Effect getEffect() { return effect; }
@@ -82,32 +100,45 @@ public final class ComponentAnimation {
     public int getDelayMillis() { return delayMillis; }
     public int getDistancePixels() { return distancePixels; }
     public int getBlurPixels() { return blurPixels; }
+    public int getMinimumVisiblePixels() { return minimumVisiblePixels; }
 
     public ComponentAnimation withDirection(Direction value) {
-        return new ComponentAnimation(effect, value, trigger, easing, durationMillis, delayMillis, distancePixels, blurPixels);
+        return new ComponentAnimation(effect, value, trigger, easing, durationMillis, delayMillis, distancePixels, blurPixels, minimumVisiblePixels);
     }
 
     public ComponentAnimation withTrigger(Trigger value) {
-        return new ComponentAnimation(effect, direction, value, easing, durationMillis, delayMillis, distancePixels, blurPixels);
+        return new ComponentAnimation(effect, direction, value, easing, durationMillis, delayMillis, distancePixels, blurPixels, minimumVisiblePixels);
     }
 
     public ComponentAnimation withEasing(Easing value) {
-        return new ComponentAnimation(effect, direction, trigger, value, durationMillis, delayMillis, distancePixels, blurPixels);
+        return new ComponentAnimation(effect, direction, trigger, value, durationMillis, delayMillis, distancePixels, blurPixels, minimumVisiblePixels);
     }
 
     public ComponentAnimation withDurationMillis(int value) {
-        return new ComponentAnimation(effect, direction, trigger, easing, value, delayMillis, distancePixels, blurPixels);
+        return new ComponentAnimation(effect, direction, trigger, easing, value, delayMillis, distancePixels, blurPixels, minimumVisiblePixels);
     }
 
     public ComponentAnimation withDelayMillis(int value) {
-        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, value, distancePixels, blurPixels);
+        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, value, distancePixels, blurPixels, minimumVisiblePixels);
     }
 
     public ComponentAnimation withDistancePixels(int value) {
-        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, delayMillis, value, blurPixels);
+        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, delayMillis, value, blurPixels, minimumVisiblePixels);
     }
 
     public ComponentAnimation withBlurPixels(int value) {
-        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, delayMillis, distancePixels, value);
+        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, delayMillis, distancePixels, value, minimumVisiblePixels);
+    }
+
+    /**
+     * Requires this many visible vertical layout pixels for viewport entry, ignoring
+     * transforms (including the slide start offset). Checked on attachment and scroll,
+     * and capped at the element and viewport heights. Zero preserves the default
+     * intersection behavior. Render and manual triggers are unaffected.
+     *
+     * @throws IllegalArgumentException if value is negative
+     */
+    public ComponentAnimation withMinimumVisiblePixels(int value) {
+        return new ComponentAnimation(effect, direction, trigger, easing, durationMillis, delayMillis, distancePixels, blurPixels, value);
     }
 }

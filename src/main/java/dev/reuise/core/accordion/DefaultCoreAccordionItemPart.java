@@ -104,6 +104,10 @@ public abstract class DefaultCoreAccordionItemPart<S extends DefaultCoreAccordio
 
     protected Boolean toggleAtEnd;
 
+    protected Boolean headingLabel;
+
+    protected Integer labelFontWeight;
+
     protected DefaultCoreAccordionItemPart(O options) {
     }
 
@@ -1559,6 +1563,8 @@ public abstract class DefaultCoreAccordionItemPart<S extends DefaultCoreAccordio
         // Apply options for default state
         applicator.add(options.getExpandedOption(), component::setExpanded);
         applicator.add(options.getToggleAtEndOption(), component::setToggleAtEnd);
+        applicator.add(options.getHeadingLabelOption(), component::setHeadingLabel);
+        applicator.add(options.getLabelFontWeightOption(), component::setLabelFontWeight);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -1590,6 +1596,28 @@ public abstract class DefaultCoreAccordionItemPart<S extends DefaultCoreAccordio
     @Override
     public S setToggleAtEnd(Boolean toggleAtEnd) {
         this.toggleAtEnd = toggleAtEnd;
+        return self();
+    }
+
+    @Override
+    public boolean isHeadingLabel() {
+        return Boolean.TRUE.equals(headingLabel);
+    }
+
+    @Override
+    public S setHeadingLabel(Boolean headingLabel) {
+        this.headingLabel = headingLabel;
+        return self();
+    }
+
+    @Override
+    public Integer getLabelFontWeight() {
+        return labelFontWeight;
+    }
+
+    @Override
+    public S setLabelFontWeight(Integer labelFontWeight) {
+        this.labelFontWeight = labelFontWeight;
         return self();
     }
 

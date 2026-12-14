@@ -20,6 +20,7 @@ import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.theme.Theme;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -81,6 +82,10 @@ public abstract class DefaultCoreSelectMenuPart<S extends DefaultCoreSelectMenuP
     protected CoreTextField textField;
 
     protected CoreMenu menu;
+
+    protected Boolean loading;
+
+    protected CoreSkeletonOptions skeletonOptions;
 
     protected DefaultCoreSelectMenuPart(O options) {
     }
@@ -833,6 +838,8 @@ public abstract class DefaultCoreSelectMenuPart<S extends DefaultCoreSelectMenuP
             System.out.println("component is null");
 
         // Apply options for default state
+        applicator.add(options.getLoadingOption(), component::setLoading);
+        applicator.add(options.getSkeletonOptionsOption(), component::setSkeletonOptions);
         applicator.add(options.getItemsOption(), component::setItems);
     }
 
@@ -916,6 +923,28 @@ public abstract class DefaultCoreSelectMenuPart<S extends DefaultCoreSelectMenuP
     }
 
     protected abstract S self();
+
+    @Override
+    public boolean isLoading() {
+        return Boolean.TRUE.equals(loading);
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.loading = loading;
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return skeletonOptions;
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.skeletonOptions = skeletonOptions;
+        return self();
+    }
 
     @Override
     public S setItem(CoreMenuItem item) {

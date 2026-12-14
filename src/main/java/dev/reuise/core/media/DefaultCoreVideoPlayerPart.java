@@ -13,8 +13,10 @@ import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
 import dev.reuise.core.theme.Theme;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 // Option: Autoplay - CORE
 // Option: Controls - CORE
@@ -59,6 +61,40 @@ public abstract class DefaultCoreVideoPlayerPart<S extends DefaultCoreVideoPlaye
     private CoreParentComponentPart parentComponentPart;
 
     private CoreBaseComponentPart baseComponentPart;
+
+    protected Boolean clickToPlay;
+
+    protected String preload;
+
+    protected Boolean playsInline;
+
+    protected String aspectRatio;
+
+    protected String objectFit;
+
+    protected String playLabel;
+
+    protected String mobilePoster;
+
+    protected Integer mobilePosterBreakpoint;
+
+    protected Double startTime;
+
+    protected Double endTime;
+
+    protected Boolean background;
+
+    protected Boolean pauseWhenOffscreen;
+
+    protected Boolean exclusivePlayback;
+
+    protected Boolean showDuration;
+
+    protected String durationLabel;
+
+    protected String maxFrameWidth;
+
+    protected List<Map<String, String>> sources;
 
     protected DefaultCoreVideoPlayerPart(O options) {
     }
@@ -854,6 +890,23 @@ public abstract class DefaultCoreVideoPlayerPart<S extends DefaultCoreVideoPlaye
 
         // Apply options for default state
         applicator.add(options.getPosterOption(), component::setPoster);
+        applicator.add(options.getClickToPlayOption(), component::setClickToPlay);
+        applicator.add(options.getPreloadOption(), component::setPreload);
+        applicator.add(options.getPlaysInlineOption(), component::setPlaysInline);
+        applicator.add(options.getAspectRatioOption(), component::setAspectRatio);
+        applicator.add(options.getObjectFitOption(), component::setObjectFit);
+        applicator.add(options.getPlayLabelOption(), component::setPlayLabel);
+        applicator.add(options.getMobilePosterOption(), component::setMobilePoster);
+        applicator.add(options.getMobilePosterBreakpointOption(), component::setMobilePosterBreakpoint);
+        applicator.add(options.getStartTimeOption(), component::setStartTime);
+        applicator.add(options.getEndTimeOption(), component::setEndTime);
+        applicator.add(options.getBackgroundOption(), component::setBackground);
+        applicator.add(options.getPauseWhenOffscreenOption(), component::setPauseWhenOffscreen);
+        applicator.add(options.getExclusivePlaybackOption(), component::setExclusivePlayback);
+        applicator.add(options.getShowDurationOption(), component::setShowDuration);
+        applicator.add(options.getDurationLabelOption(), component::setDurationLabel);
+        applicator.add(options.getMaxFrameWidthOption(), component::setMaxFrameWidth);
+        applicator.add(options.getSourcesOption(), component::setSources);
     }
 
     public void onInitializeComponentType(RootComponent rootComponent) {
@@ -861,4 +914,192 @@ public abstract class DefaultCoreVideoPlayerPart<S extends DefaultCoreVideoPlaye
     }
 
     protected abstract S self();
+
+    @Override
+    public boolean isClickToPlay() {
+        return Boolean.TRUE.equals(clickToPlay);
+    }
+
+    @Override
+    public S setClickToPlay(Boolean clickToPlay) {
+        this.clickToPlay = clickToPlay;
+        return self();
+    }
+
+    @Override
+    public String getPreload() {
+        return preload;
+    }
+
+    @Override
+    public S setPreload(String preload) {
+        this.preload = preload;
+        return self();
+    }
+
+    @Override
+    public boolean isPlaysInline() {
+        return Boolean.TRUE.equals(playsInline);
+    }
+
+    @Override
+    public S setPlaysInline(Boolean playsInline) {
+        this.playsInline = playsInline;
+        return self();
+    }
+
+    @Override
+    public String getAspectRatio() {
+        return aspectRatio;
+    }
+
+    @Override
+    public S setAspectRatio(String aspectRatio) {
+        this.aspectRatio = aspectRatio;
+        return self();
+    }
+
+    @Override
+    public String getObjectFit() {
+        return objectFit;
+    }
+
+    @Override
+    public S setObjectFit(String objectFit) {
+        this.objectFit = objectFit;
+        return self();
+    }
+
+    @Override
+    public String getPlayLabel() {
+        return playLabel;
+    }
+
+    @Override
+    public S setPlayLabel(String playLabel) {
+        this.playLabel = playLabel;
+        return self();
+    }
+
+    @Override
+    public String getMobilePoster() {
+        return mobilePoster;
+    }
+
+    @Override
+    public S setMobilePoster(String mobilePoster) {
+        this.mobilePoster = mobilePoster;
+        return self();
+    }
+
+    @Override
+    public Integer getMobilePosterBreakpoint() {
+        return mobilePosterBreakpoint;
+    }
+
+    @Override
+    public S setMobilePosterBreakpoint(Integer mobilePosterBreakpoint) {
+        this.mobilePosterBreakpoint = mobilePosterBreakpoint;
+        return self();
+    }
+
+    @Override
+    public Double getStartTime() {
+        return startTime;
+    }
+
+    @Override
+    public S setStartTime(Double startTime) {
+        this.startTime = startTime;
+        return self();
+    }
+
+    @Override
+    public Double getEndTime() {
+        return endTime;
+    }
+
+    @Override
+    public S setEndTime(Double endTime) {
+        this.endTime = endTime;
+        return self();
+    }
+
+    @Override
+    public boolean isBackground() {
+        return Boolean.TRUE.equals(background);
+    }
+
+    @Override
+    public S setBackground(Boolean background) {
+        this.background = background;
+        return self();
+    }
+
+    @Override
+    public boolean isPauseWhenOffscreen() {
+        return Boolean.TRUE.equals(pauseWhenOffscreen);
+    }
+
+    @Override
+    public S setPauseWhenOffscreen(Boolean pauseWhenOffscreen) {
+        this.pauseWhenOffscreen = pauseWhenOffscreen;
+        return self();
+    }
+
+    @Override
+    public boolean isExclusivePlayback() {
+        return Boolean.TRUE.equals(exclusivePlayback);
+    }
+
+    @Override
+    public S setExclusivePlayback(Boolean exclusivePlayback) {
+        this.exclusivePlayback = exclusivePlayback;
+        return self();
+    }
+
+    @Override
+    public boolean isShowDuration() {
+        return Boolean.TRUE.equals(showDuration);
+    }
+
+    @Override
+    public S setShowDuration(Boolean showDuration) {
+        this.showDuration = showDuration;
+        return self();
+    }
+
+    @Override
+    public String getDurationLabel() {
+        return durationLabel;
+    }
+
+    @Override
+    public S setDurationLabel(String durationLabel) {
+        this.durationLabel = durationLabel;
+        return self();
+    }
+
+    @Override
+    public String getMaxFrameWidth() {
+        return maxFrameWidth;
+    }
+
+    @Override
+    public S setMaxFrameWidth(String maxFrameWidth) {
+        this.maxFrameWidth = maxFrameWidth;
+        return self();
+    }
+
+    @Override
+    public List<Map<String, String>> getSources() {
+        return sources;
+    }
+
+    @Override
+    public S setSources(List<Map<String, String>> sources) {
+        // Create copy of
+        this.sources = new ArrayList<Map<String, String>>(sources);
+        return self();
+    }
 }

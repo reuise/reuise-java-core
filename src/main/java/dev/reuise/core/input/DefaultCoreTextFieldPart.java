@@ -17,6 +17,7 @@ import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreInlineText;
 import dev.reuise.core.text.CoreInlineTextOptions;
 import dev.reuise.core.text.CoreLabel;
@@ -81,6 +82,10 @@ public abstract class DefaultCoreTextFieldPart<S extends DefaultCoreTextFieldPar
     protected CoreIcon endIcon;
 
     protected CoreInlineText supportingTextContainer;
+
+    protected Boolean loading;
+
+    protected CoreSkeletonOptions skeletonOptions;
 
     protected DefaultCoreTextFieldPart(O options) {
     }
@@ -976,6 +981,8 @@ public abstract class DefaultCoreTextFieldPart<S extends DefaultCoreTextFieldPar
             System.out.println("component is null");
 
         // Apply options for default state
+        applicator.add(options.getLoadingOption(), component::setLoading);
+        applicator.add(options.getSkeletonOptionsOption(), component::setSkeletonOptions);
         applicator.add(options.getSizeOption(), component::setSize);
         applicator.add(options.getErrorOption(), component::setError);
         applicator.add(options.getSupportingTextOption(), component::setSupportingText);
@@ -1179,6 +1186,28 @@ public abstract class DefaultCoreTextFieldPart<S extends DefaultCoreTextFieldPar
     }
 
     protected abstract S self();
+
+    @Override
+    public boolean isLoading() {
+        return Boolean.TRUE.equals(loading);
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.loading = loading;
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return skeletonOptions;
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.skeletonOptions = skeletonOptions;
+        return self();
+    }
 
     // Implementation
     public boolean validate() {

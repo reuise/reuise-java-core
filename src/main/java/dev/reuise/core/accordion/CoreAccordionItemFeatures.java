@@ -7,4 +7,12 @@ public interface CoreAccordionItemFeatures {
     boolean isToggleAtEnd();
 
     CoreAccordionItemFeatures setToggleAtEnd(Boolean toggleAtEnd);
+
+    boolean isHeadingLabel();
+
+    CoreAccordionItemFeatures setHeadingLabel(Boolean headingLabel);
+
+    Integer getLabelFontWeight();
+
+    CoreAccordionItemFeatures setLabelFontWeight(Integer labelFontWeight);
 }

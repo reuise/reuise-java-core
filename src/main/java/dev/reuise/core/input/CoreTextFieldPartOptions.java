@@ -7,6 +7,7 @@ import dev.reuise.core.layout.CoreContainer;
 import dev.reuise.core.layout.CoreContainerOptions;
 import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.ComponentOption;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreInlineText;
 import dev.reuise.core.text.CoreInlineTextOptions;
 import dev.reuise.core.text.CoreLabel;
@@ -24,6 +25,18 @@ import java.util.List;
 // Required here??
 // Error here??
 public interface CoreTextFieldPartOptions {
+    boolean isLoading();
+
+    ComponentOption<Boolean> getLoadingOption();
+
+    CoreTextFieldPartOptions setLoading(Boolean loading);
+
+    CoreSkeletonOptions getSkeletonOptions();
+
+    ComponentOption<CoreSkeletonOptions> getSkeletonOptionsOption();
+
+    CoreTextFieldPartOptions setSkeletonOptions(CoreSkeletonOptions skeletonOptions);
+
     TextFieldSize getSize();
 
     ComponentOption<TextFieldSize> getSizeOption();

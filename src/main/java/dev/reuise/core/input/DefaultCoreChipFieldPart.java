@@ -20,6 +20,7 @@ import dev.reuise.core.option.ComponentCreator;
 import dev.reuise.core.option.OptionApplicator;
 import dev.reuise.core.parentcomponent.CoreParentComponent;
 import dev.reuise.core.parentcomponent.CoreParentComponentPart;
+import dev.reuise.core.skeleton.CoreSkeletonOptions;
 import dev.reuise.core.text.CoreInlineText;
 import dev.reuise.core.text.CoreLabel;
 import dev.reuise.core.theme.Theme;
@@ -29,6 +30,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+// Option: Loading - CORE
+// Option: SkeletonOptions - CORE
 // Option: Size - CORE
 // Option: SupportingText - CORE
 // Option: Label - CORE
@@ -196,6 +199,28 @@ public abstract class DefaultCoreChipFieldPart<S extends DefaultCoreChipFieldPar
         input = getInput();
         endIcon = getEndIcon();
         supportingTextContainer = getSupportingTextContainer();
+    }
+
+    @Override
+    public boolean isLoading() {
+        return textFieldPart.isLoading();
+    }
+
+    @Override
+    public S setLoading(Boolean loading) {
+        this.textFieldPart.setLoading(loading);
+        return self();
+    }
+
+    @Override
+    public CoreSkeletonOptions getSkeletonOptions() {
+        return textFieldPart.getSkeletonOptions();
+    }
+
+    @Override
+    public S setSkeletonOptions(CoreSkeletonOptions skeletonOptions) {
+        this.textFieldPart.setSkeletonOptions(skeletonOptions);
+        return self();
     }
 
     @Override

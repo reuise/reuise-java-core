@@ -1,4 +1,5 @@
 package dev.reuise.core.menu;
+import dev.reuise.core.Alignment;
 public interface CoreMenuButtonFeatures {
     String getLabel();
 
@@ -15,4 +16,12 @@ public interface CoreMenuButtonFeatures {
     boolean isShowChevron();
 
     CoreMenuButtonFeatures setShowChevron(Boolean showChevron);
+
+    PopupLayer getPopupLayer();
+
+    CoreMenuButtonFeatures setPopupLayer(PopupLayer popupLayer);
+
+    Alignment getPopupAlignment();
+
+    CoreMenuButtonFeatures setPopupAlignment(Alignment popupAlignment);
 }

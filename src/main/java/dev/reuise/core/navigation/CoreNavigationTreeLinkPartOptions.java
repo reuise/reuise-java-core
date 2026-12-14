@@ -12,6 +12,12 @@ public interface CoreNavigationTreeLinkPartOptions {
 
     CoreNavigationTreeLinkPartOptions setLabel(String label);
 
+    boolean isSelected();
+
+    ComponentOption<Boolean> getSelectedOption();
+
+    CoreNavigationTreeLinkPartOptions setSelected(Boolean selected);
+
     <T> void setDefaultOption(String option, T value);
 
     <T> void setDefaultOption(String option, T value, boolean force);
